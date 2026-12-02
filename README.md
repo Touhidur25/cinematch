@@ -358,11 +358,6 @@ Keep your local environment files and database backups secure.
 - Expanded analytics and monitoring.
 - Cloud deployment.
 
----
-
-## License
-
-Add a license to this repository if you intend to distribute or reuse the project under specific terms.
 
 ---
 
