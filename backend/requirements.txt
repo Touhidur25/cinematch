@@ -1,0 +1,23 @@
+
+fastapi
+uvicorn[standard]
+pydantic-settings
+python-dotenv
+httpx
+
+# Database
+sqlalchemy
+pymysql
+
+# Authentication & Security
+pwdlib[argon2]
+email-validator
+PyJWT
+
+# Recommendation Engine
+numpy
+pandas
+pyarrow
+scipy
+scikit-learn
+joblib

@@ -1,0 +1,107 @@
+
+services:
+
+  # ==========================================
+  # MYSQL DATABASE
+  # ==========================================
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?MYSQL_ROOT_PASSWORD is required}
+      MYSQL_DATABASE: ${DB_NAME:-cinematch_db}
+      MYSQL_USER: ${DB_USER:?DB_USER is required}
+      MYSQL_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'mysqladmin ping -h 127.0.0.1 -uroot -p"$${MYSQL_ROOT_PASSWORD}" --silent'
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+    networks:
+      - cinematch_network
+
+
+  # ==========================================
+  # FASTAPI BACKEND
+  # ==========================================
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+
+    restart: unless-stopped
+
+    env_file:
+      - .env.docker
+
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+
+    volumes:
+      - ./data:/app/data:ro
+      - ./artifacts:/app/artifacts
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 120s
+
+    networks:
+      - cinematch_network
+
+
+  # ==========================================
+  # REACT FRONTEND + NGINX
+  # ==========================================
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+
+    restart: unless-stopped
+
+    ports:
+      - "8080:80"
+
+    depends_on:
+      backend:
+        condition: service_healthy
+
+    networks:
+      - cinematch_network
+
+
+# ==========================================
+# PERSISTENT STORAGE
+# ==========================================
+volumes:
+  mysql_data:
+
+
+# ==========================================
+# INTERNAL NETWORK
+# ==========================================
+networks:
+  cinematch_network:
+    driver: bridge

@@ -1,0 +1,248 @@
+
+/* ==========================================
+   NAVBAR AUTHENTICATION DESIGN
+========================================== */
+
+.nav-auth-user,
+.nav-auth-links {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-left: 12px;
+}
+
+.nav-auth-user {
+  padding: 5px 6px 5px 7px;
+  border: 1px solid rgba(139, 92, 246, 0.22);
+  border-radius: 50px;
+  background: rgba(139, 92, 246, 0.07);
+  transition: border-color 0.25s, background 0.25s;
+}
+
+.nav-auth-user:hover {
+  border-color: rgba(167, 139, 250, 0.5);
+  background: rgba(139, 92, 246, 0.12);
+}
+
+
+/* ==========================================
+   CLICKABLE USER PROFILE
+========================================== */
+
+.nav-user-profile-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  border-radius: 50px;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-user-profile-link:hover .nav-user-name {
+  color: #c4b5fd;
+}
+
+.nav-user-profile-link:focus-visible {
+  outline: 2px solid #a78bfa;
+  outline-offset: 4px;
+}
+
+
+.nav-user-avatar {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #8b5cf6, #5b21b6);
+  color: white;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: 0 3px 12px rgba(109, 66, 217, 0.35);
+  cursor: pointer;
+}
+
+.nav-user-name {
+  max-width: 115px;
+  overflow: hidden;
+  color: #eeeaff;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s;
+}
+
+
+/* ==========================================
+   AUTH BUTTONS
+========================================== */
+
+.nav-auth-button {
+  min-height: 35px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: white;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 0.2s,
+    background 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.nav-auth-button:hover {
+  transform: translateY(-2px);
+}
+
+
+/* Sign In */
+
+.nav-login-button {
+  border-color: rgba(167, 139, 250, 0.35);
+  background: rgba(139, 92, 246, 0.09);
+  color: #d8ccff;
+}
+
+.nav-login-button:hover {
+  border-color: #a78bfa;
+  background: rgba(139, 92, 246, 0.2);
+}
+
+
+/* Register */
+
+.nav-register-button {
+  background: linear-gradient(135deg, #8052e8, #6035c5);
+  box-shadow: 0 4px 14px rgba(109, 66, 217, 0.22);
+}
+
+.nav-register-button:hover {
+  background: linear-gradient(135deg, #956cf5, #7146d7);
+  box-shadow: 0 6px 18px rgba(109, 66, 217, 0.35);
+}
+
+
+/* Logout */
+
+.nav-logout-button {
+  min-height: 31px;
+  padding: 0 11px;
+  border-color: rgba(248, 113, 113, 0.22);
+  background: rgba(127, 29, 29, 0.13);
+  color: #fca5a5;
+}
+
+.nav-logout-button:hover {
+  border-color: rgba(248, 113, 113, 0.5);
+  background: rgba(127, 29, 29, 0.3);
+}
+
+
+/* ==========================================
+   ADMIN DASHBOARD NAVIGATION
+========================================== */
+
+.nav-admin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+
+/* ==========================================
+   RESPONSIVE AUTH NAVBAR
+========================================== */
+
+@media (max-width: 900px) {
+
+  .nav-auth-user,
+  .nav-auth-links {
+    gap: 7px;
+    margin-left: 5px;
+  }
+
+  .nav-user-name {
+    max-width: 85px;
+  }
+
+  .nav-auth-button {
+    padding: 0 9px;
+  }
+
+}
+
+
+@media (max-width: 760px) {
+
+  .nav-right {
+    gap: 7px;
+  }
+
+  .nav-auth-user,
+  .nav-auth-links {
+    margin-left: 5px;
+  }
+
+}
+
+
+@media (max-width: 500px) {
+
+  .nav-user-name {
+    max-width: 65px;
+    font-size: 11px;
+  }
+
+  .nav-user-avatar {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav-auth-button {
+    min-height: 32px;
+    gap: 5px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .nav-auth-user {
+    gap: 6px;
+    padding: 4px;
+  }
+
+  .nav-auth-links {
+    gap: 5px;
+  }
+
+  .nav-auth-button svg {
+    width: 14px;
+    height: 14px;
+  }
+
+}
+
+
+@media (max-width: 380px) {
+
+  .nav-user-name {
+    display: none;
+  }
+
+  .nav-auth-button {
+    padding: 0 7px;
+  }
+
+}

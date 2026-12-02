@@ -1,0 +1,40 @@
+
+# Git
+.git/
+.gitignore
+
+# Python
+.venv/
+venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Database backups
+backups/
+
+# Datasets and model artifacts
+data/
+artifacts/
+
+# Frontend and unrelated files
+frontend/
+node_modules/
+dist/
+build/
+
+# Development and testing
+notebooks/
+tests/
+workers/
+.vscode/
+.idea/
+
+# Logs
+*.log
